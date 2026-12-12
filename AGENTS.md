@@ -1,3 +1,16 @@
+# Project conventions
+
+- Read [components](docs/components.md), [layouts](docs/layouts.md), and [styling](docs/styling.md) before changing the corresponding UI.
+- Build with Catalyst components from `components/base/` first. Compose them into application components before creating custom primitives.
+- Do not alter base components unless the user explicitly instructs you to. A general request to build or style a screen does not authorize base edits. Use compositions and supported props for application-specific behavior and styling.
+- Categorize all new application components into folders. Shared components belong in a descriptive category such as `components/navigation/` or `components/forms/`. Page-specific components belong in `components/pages/<page-name>/`. Do not add loose components directly to `components/`.
+- Start new screens as functional wireframes: content, hierarchy, responsive layout, navigation, and essential interactions first. Retain Catalyst defaults, then progressively add styling and refinement.
+- Match the requested stage. Keep wireframe requests focused on structure; a complete screen request can progress through styling without extra approval checkpoints.
+- Use Tailwind CSS with canonical utilities and existing theme values. Put shared design decisions in theme tokens or composed components; avoid repeated arbitrary values and page-specific edits to global styles.
+- Preserve accessible semantics, labels, keyboard navigation, and focus states at every stage.
+- Follow existing JavaScript/JSX conventions, `@/` imports, Next.js routing, Inter, and Heroicons. Use Server Components by default and client boundaries where needed.
+- Run appropriate validation for code changes, including `pnpm lint` and `pnpm build`. Update the guides when introducing a shared convention. Documentation-only changes need link and content checks rather than an application build.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
